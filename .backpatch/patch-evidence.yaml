@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.23.1.1-backpatch-00001
+baseline: v3.23.1+backpatch.baseline
+fixes:
+  - cve: CVE-2026-24400
+    upstream_fix_url: https://github.com/assertj/assertj/commit/77081dc5eb107141df80f95bd0149b468e451341
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-24400
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-assertj/commit/66c5808
+    basis: backport
+    artifacts:
+      - org.assertj:assertj-core
+    note: New in this release; ported onto 3.23.1; fixed at 3.23.1.1-backpatch-00001 (backpatch-assertj@66c5808).
+tests:
+  commit: 66c5808a0c2d25c47fbaa902b57f2bd479f35a85
+  command: mvn -B -T1  -Dmaven.test.failure.ignore=true clean test
+  runtime: OpenJDK 17.0.16 (Zulu), Apache Maven 3.9.16
+  report: assertj-core-3.23.1.1-backpatch-00001-tests.zip
+  report_sha256: 8628e2cdf382ef3dcf247e1099971cdcc13bece895d29f217474ee3c21a9c070
+  result: pass
+  note: 18426 tests at the patch commit, 20 of them skipped by the suite, 0 failed, 0 errors. 2 of 7 of CVE-2026-24400's tests fail without the fix and pass with it (XmlStringPrettyFormatter_prettyFormat_Test#should_fail_if_input_contains_doctype_declaration{String}[1], XmlStringPrettyFormatter_prettyFormat_Test#should_fail_if_input_contains_doctype_declaration{String}[2]).
